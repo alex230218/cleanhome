@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanHome MX - Servicios de Limpieza en Guadalajara</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2E86C1;
+            --secondary-color: #17A589;
+            --accent-color: #F4D03F;
+            --ai-color: #9B59B6;
+            --cleaning-color: #3498DB;
+            --product-color: #E74C3C;
+            --service-color: #2ECC71;
+            --admin-color: #8E44AD;
+            --light-color: #F8F9F9;
+            --dark-color: #2C3E50;
+            --success-color: #28B463;
+            --warning-color: #E67E22;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: #f9f9f9;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--service-color) 0%, var(--primary-color) 100%);
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            background-color: white;
+            color: var(--service-color);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-text span {
+            color: var(--accent-color);
+        }
+
+        .location-tag {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-left: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .header-cta {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Panel de Administración (NUEVO) */
+        .admin-panel {
+            padding: 40px 0;
+            background-color: #f0f7ff;
+            display: none;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .admin-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .admin-title {
+            font-size: 2rem;
+            color: var(--admin-color);
+            margin-bottom: 20px;
+        }
+
+        .admin-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .admin-tab {
+            padding: 10px 25px;
+            background-color: white;
+            border: 2px solid var(--admin-color);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            color: var(--admin-color);
+        }
+
+        .admin-tab.active {
+            background-color: var(--admin-color);
+            color: white;
+        }
+
+        .admin-content {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            min-height: 500px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--admin-color);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .admin-table th {
+            background-color: var(--admin-color);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .admin-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .admin-table tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* Servicios de Limpieza */
+        .cleaning-services {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #e8f4fc 0%, #d4e8f8 100%);
+        }
+
+        .services-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .services-title {
+            font-size: 2.5rem;
+            color: var(--service-color);
+            margin-bottom: 20px;
+        }
+
+        .services-subtitle {
+            color: #555;
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .service-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: var(--service-color);
+        }
+
+        .service-icon {
+            font-size: 50px;
+            color: var(--service-color);
+            margin-bottom: 25px;
+        }
+
+        .service-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--service-color);
+            margin: 20px 0;
+        }
+
+        .service-price::before {
+            content: '$';
+        }
+
+        .service-features {
+            list-style: none;
+            text-align: left;
+            margin: 25px 0;
+        }
+
+        .service-features li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        .service-badge {
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+            padding: 8px 40px;
+            transform: rotate(45deg);
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        /* Productos para Venta */
+        .product-sales {
+            padding: 60px 0;
+            background-color: white;
+        }
+
+        .sales-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .sales-title {
+            font-size: 2.2rem;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 10px 25px;
+            background-color: #f0f4ff;
+            border: 2px solid #ddd;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .filter-tab.active {
+            background-color: var(--product-color);
+            color: white;
+            border-color: var(--product-color);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .product-card.cleaning .product-image {
+            background-color: #e8f4fc;
+        }
+
+        .product-card.kitchen .product-image {
+            background-color: #fff5e6;
+        }
+
+        .product-card.bathroom .product-image {
+            background-color: #e6f7f0;
+        }
+
+        .product-card.general .product-image {
+            background-color: #f0f4ff;
+        }
+
+        .product-image i {
+            font-size: 80px;
+        }
+
+        .product-card.cleaning .product-image i {
+            color: var(--cleaning-color);
+        }
+
+        .product-card.kitchen .product-image i {
+            color: #E67E22;
+        }
+
+        .product-card.bathroom .product-image i {
+            color: var(--secondary-color);
+        }
+
+        .product-card.general .product-image i {
+            color: var(--primary-color);
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-category {
+            display: inline-block;
+            padding: 5px 15px;
+            background-color: #f0f4ff;
+            color: var(--primary-color);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .product-features {
+            margin-bottom: 20px;
+        }
+
+        .product-feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .product-feature i {
+            color: var(--success-color);
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark-color);
+        }
+
+        .product-price::before {
+            content: '$';
+        }
+
+        .ai-match-score {
+            background-color: var(--ai-color);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Botones */
+        .btn {
+            padding: 12px 30px;
+            border-radius: 30px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2573a7;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #148f77;
+            transform: translateY(-2px);
+        }
+
+        .btn-accent {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+        }
+
+        .btn-accent:hover {
+            background-color: #e6b91a;
+            transform: translateY(-2px);
+        }
+
+        .btn-ai {
+            background-color: var(--ai-color);
+            color: white;
+        }
+
+        .btn-ai:hover {
+            background-color: #8E44AD;
+            transform: translateY(-2px);
+        }
+
+        .btn-service {
+            background-color: var(--service-color);
+            color: white;
+        }
+
+        .btn-service:hover {
+            background-color: #25a25a;
+            transform: translateY(-2px);
+        }
+
+        .btn-product {
+            background-color: var(--product-color);
+            color: white;
+        }
+
+        .btn-product:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        .btn-admin {
+            background-color: var(--admin-color);
+            color: white;
+        }
+
+        .btn-admin:hover {
+            background-color: #7d3c98;
+            transform: translateY(-2px);
+        }
+
+        .btn-sm {
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+
+        .btn-danger {
+            background-color: #E74C3C;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+
+        .btn-warning {
+            background-color: #F39C12;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background-color: #d68910;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo .logo-text {
+            color: white;
+        }
+
+        .footer-logo p {
+            margin-top: 15px;
+            color: #ccc;
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+
+        .footer-contact i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .header-cta {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .header-cta .btn {
+                width: 100%;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .btn {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            
+            .filter-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .admin-tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-broom"></i>
+                </div>
+                <div class="logo-text">Clean<span>Home GDL</span></div>
+                <div class="location-tag">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Guadalajara, Jalisco
+                </div>
+            </div>
+            <div class="header-cta">
+                <button class="btn btn-admin" id="adminBtn">
+                    <i class="fas fa-cog"></i> Administración
+                </button>
+                <button class="btn btn-service" id="bookServiceBtn">
+                    <i class="fas fa-calendar-check"></i> Agendar Servicio
+                </button>
+                <button class="btn btn-accent" id="startChatBtn">
+                    <i class="fas fa-comment"></i> Chat IA
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Panel de Administración (NUEVO) -->
+    <section class="admin-panel" id="adminPanel">
+        <div class="container">
+            <div class="admin-header">
+                <h2 class="admin-title">Panel de Administración</h2>
+                <p>Gestiona productos, personal y servicios para Guadalajara</p>
+            </div>
+            
+            <div class="admin-tabs">
+                <div class="admin-tab active" data-tab="products">Gestión de Productos</div>
+                <div class="admin-tab" data-tab="staff">Gestión de Personal</div>
+                <div class="admin-tab" data-tab="services">Gestión de Servicios</div>
+                <div class="admin-tab" data-tab="orders">Órdenes y Pedidos</div>
+            </div>
+            
+            <div class="admin-content">
+                <!-- Contenido de Gestión de Productos -->
+                <div id="adminProducts" class="admin-tab-content active">
+                    <h3>Gestión de Productos</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nombre del Producto</label>
+                            <input type="text" id="productName" class="form-control" placeholder="Ej: Kit de Limpieza Profesional">
+                        </div>
+                        <div class="form-group">
+                            <label>Categoría</label>
+                            <select id="productCategory" class="form-control">
+                                <option value="cleaning">Limpieza General</option>
+                                <option value="kitchen">Cocina</option>
+                                <option value="bathroom">Baño</option>
+                                <option value="eco">Ecológico</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Precio (MXN)</label>
+                            <input type="number" id="productPrice" class="form-control" placeholder="499.99" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label>Stock Disponible</label>
+                            <input type="number" id="productStock" class="form-control" placeholder="100">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Descripción</label>
+                        <textarea id="productDescription" class="form-control" rows="3" placeholder="Descripción del producto..."></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Característica 1</label>
+                            <input type="text" id="productFeature1" class="form-control" placeholder="Ej: Biodegradable">
+                        </div>
+                        <div class="form-group">
+                            <label>Característica 2</label>
+                            <input type="text" id="productFeature2" class="form-control" placeholder="Ej: Sin químicos agresivos">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button class="btn btn-admin" onclick="addProduct()">
+                            <i class="fas fa-plus"></i> Agregar Producto
+                        </button>
+                        <button class="btn btn-secondary" onclick="clearProductForm()">
+                            <i class="fas fa-times"></i> Limpiar
+                        </button>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Categoría</th>
+                                    <th>Precio</th>
+                                    <th>Stock</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTableBody">
+                                <!-- Productos se cargan dinámicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Contenido de Gestión de Personal -->
+                <div id="adminStaff" class="admin-tab-content">
+                    <h3>Gestión de Personal de Limpieza</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nombre Completo</label>
+                            <input type="text" id="staffName" class="form-control" placeholder="Ej: María González">
+                        </div>
+                        <div class="form-group">
+                            <label>Teléfono</label>
+                            <input type="tel" id="staffPhone" class="form-control" placeholder="Ej: 3312345678">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Especialidad</label>
+                            <select id="staffSpecialty" class="form-control">
+                                <option value="general">Limpieza General</option>
+                                <option value="residential">Limpieza Residencial</option>
+                                <option value="office">Limpieza de Oficinas</option>
+                                <option value="deep">Limpieza Profunda</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Zona en Guadalajara</label>
+                            <select id="staffZone" class="form-control">
+                                <option value="centro">Centro</option>
+                                <option value="zapopan">Zapopan</option>
+                                <option value="tlaquepaque">Tlaquepaque</option>
+                                <option value="tonala">Tonalá</option>
+                                <option value="guadalajara">Guadalajara</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Horario Disponible</label>
+                            <select id="staffSchedule" class="form-control">
+                                <option value="morning">Mañana (8:00 - 14:00)</option>
+                                <option value="afternoon">Tarde (14:00 - 20:00)</option>
+                                <option value="full">Completo (8:00 - 20:00)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Estado</label>
+                            <select id="staffStatus" class="form-control">
+                                <option value="active">Activo</option>
+                                <option value="inactive">Inactivo</option>
+                                <option value="vacation">Vacaciones</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button class="btn btn-admin" onclick="addStaff()">
+                            <i class="fas fa-user-plus"></i> Agregar Personal
+                        </button>
+                        <button class="btn btn-secondary" onclick="clearStaffForm()">
+                            <i class="fas fa-times"></i> Limpiar
+                        </button>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Especialidad</th>
+                                    <th>Zona</th>
+                                    <th>Horario</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="staffTableBody">
+                                <!-- Personal se carga dinámicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Contenido de Gestión de Servicios -->
+                <div id="adminServices" class="admin-tab-content">
+                    <h3>Gestión de Servicios</h3>
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Cliente</th>
+                                    <th>Servicio</th>
+                                    <th>Fecha</th>
+                                    <th>Zona</th>
+                                    <th>Personal Asignado</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="servicesTableBody">
+                                <!-- Servicios se cargan dinámicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Contenido de Órdenes y Pedidos -->
+                <div id="adminOrders" class="admin-tab-content">
+                    <h3>Órdenes y Pedidos</h3>
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Orden #</th>
+                                    <th>Cliente</th>
+                                    <th>Productos</th>
+                                    <th>Total</th>
+                                    <th>Fecha</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody">
+                                <!-- Órdenes se cargan dinámicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios de Limpieza -->
+    <section class="cleaning-services">
+        <div class="container">
+            <div class="services-header">
+                <h2 class="services-title">Servicios de Limpieza en Guadalajara</h2>
+                <p class="services-subtitle">Servicios profesionales de limpieza para hogares y oficinas en Guadalajara y área metropolitana.</p>
+            </div>
+            
+            <div class="services-grid" id="servicesGrid">
+                <!-- Servicios se cargan dinámicamente -->
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="btn btn-primary" onclick="showChat()">
+                    <i class="fas fa-robot"></i> Consultar a la IA sobre servicios
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos para Venta -->
+    <section class="product-sales">
+        <div class="container">
+            <div class="sales-header">
+                <h2 class="sales-title">Productos de Limpieza - Envío en Guadalajara</h2>
+                <p>Compra productos de limpieza profesionales. Entrega el mismo día en Guadalajara.</p>
+                
+                <div class="filter-tabs">
+                    <div class="filter-tab active" data-category="all">Todos</div>
+                    <div class="filter-tab" data-category="cleaning">Limpieza General</div>
+                    <div class="filter-tab" data-category="kitchen">Cocina</div>
+                    <div class="filter-tab" data-category="bathroom">Baño</div>
+                    <div class="filter-tab" data-category="eco">Ecológicos</div>
+                </div>
+            </div>
+            
+            <div class="products-grid" id="productsGrid">
+                <!-- Productos se cargan dinámicamente -->
+            </div>
+            
+            <div style="text-align: center;">
+                <button class="btn btn-product" onclick="showProductCatalog()">
+                    <i class="fas fa-store"></i> Ver Catálogo Completo
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-logo">
+                    <div class="logo-text">Clean<span>Home GDL</span></div>
+                    <p>Servicios profesionales de limpieza en Guadalajara, Jalisco</p>
+                </div>
+                
+                <div class="footer-links-container">
+                    <h4 class="footer-title">Servicios en GDL</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="scrollToSection('cleaning-services')">Limpieza Residencial</a></li>
+                        <li><a href="#" onclick="scrollToSection('cleaning-services')">Limpieza de Oficinas</a></li>
+                        <li><a href="#" onclick="scrollToSection('cleaning-services')">Limpieza Post-Obra</a></li>
+                        <li><a href="#" onclick="scrollToSection('product-sales')">Productos de Limpieza</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4 class="footer-title">Contacto Guadalajara</h4>
+                    <p><i class="fas fa-envelope"></i> servicios@cleanhomegdl.com</p>
+                    <p><i class="fas fa-phone"></i> 33 1234 5678</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Guadalajara, Jalisco</p>
+                    <p><i class="fas fa-clock"></i> Lunes a Viernes: 8:00 AM - 8:00 PM</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2024 CleanHome GDL. Servicios de limpieza profesional en Guadalajara. Precios en pesos mexicanos (MXN).</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================
+        // BACKEND SIMULADO - BASE DE DATOS EN MEMORIA
+        // ============================================
+
+        // Base de datos de productos
+        let productsDB = [
+            {
+                id: 101,
+                name: "Kit de Limpieza Profesional",
+                category: "cleaning",
+                price: 499.99,
+                stock: 50,
+                description: "Kit completo con productos esenciales para limpieza del hogar",
+                features: ["4 productos esenciales", "Guantes incluidos", "Instrucciones de uso", "Ecológico"],
+                shipping: "Entrega en 24h en GDL"
+            },
+            {
+                id: 102,
+                name: "Desinfectante Multisuperficies",
+                category: "cleaning",
+                price: 89.50,
+                stock: 150,
+                description: "Elimina el 99.9% de bacterias en cualquier superficie",
+                features: ["Aroma fresco", "Sin blanqueador", "Biodegradable", "500ml"],
+                shipping: "Entrega el mismo día"
+            },
+            {
+                id: 103,
+                name: "Limpiador de Vidrios Premium",
+                category: "cleaning",
+                price: 75.25,
+                stock: 80,
+                description: "Deja tus ventanas y espejos sin rayas ni residuos",
+                features: ["Sin amoníaco", "Aroma cítrico", "Fácil aplicación", "750ml"],
+                shipping: "Entrega en 24h en GDL"
+            },
+            {
+                id: 104,
+                name: "Desengrasante Industrial",
+                category: "kitchen",
+                price: 129.99,
+                stock: 60,
+                description: "Potente fórmula para grasa acumulada en cocinas",
+                features: ["Corte rápido de grasa", "Sin vapores tóxicos", "Seguro para alimentos", "1L"],
+                shipping: "Entrega el mismo día"
+            }
+        ];
+
+        // Base de datos de personal de limpieza (SOLO GUADALAJARA)
+        let staffDB = [
+            {
+                id: 201,
+                name: "María González",
+                phone: "3312345678",
+                specialty: "residential",
+                zone: "zapopan",
+                schedule: "full",
+                status: "active",
+                rating: 4.8,
+                experience: "3 años"
+            },
+            {
+                id: 202,
+                name: "Carlos Rodríguez",
+                phone: "3323456789",
+                specialty: "office",
+                zone: "centro",
+                schedule: "morning",
+                status: "active",
+                rating: 4.6,
+                experience: "2 años"
+            },
+            {
+                id: 203,
+                name: "Ana Martínez",
+                phone: "3334567890",
+                specialty: "deep",
+                zone: "tlaquepaque",
+                schedule: "afternoon",
+                status: "active",
+                rating: 4.9,
+                experience: "5 años"
+            },
+            {
+                id: 204,
+                name: "Pedro Sánchez",
+                phone: "3345678901",
+                specialty: "general",
+                zone: "tonala",
+                schedule: "full",
+                status: "inactive",
+                rating: 4.7,
+                experience: "4 años"
+            }
+        ];
+
+        // Base de datos de servicios
+        let servicesDB = [
+            {
+                id: 1,
+                name: "Limpieza Residencial Básica",
+                price: 1299,
+                duration: "4-5 horas",
+                description: "Servicio completo para hogares de hasta 3 habitaciones",
+                features: [
+                    "Limpieza profunda de todas las habitaciones",
+                    "Baños y cocina desinfectados",
+                    "Aspirado y trapeado de pisos",
+                    "Limpieza de ventanas interiores",
+                    "Polvo y organización de superficies"
+                ],
+                coverage: ["Guadalajara", "Zapopan", "Tlaquepaque", "Tonalá"],
+                active: true
+            },
+            {
+                id: 2,
+                name: "Limpieza de Oficinas",
+                price: 2499,
+                duration: "6-8 horas",
+                description: "Mantenimiento profesional para espacios de trabajo",
+                features: [
+                    "Limpieza de áreas comunes y cubiculos",
+                    "Desinfección de baños y cocina",
+                    "Limpieza de vidrios y espejos",
+                    "Recolección de basura",
+                    "Limpieza de alfombras"
+                ],
+                coverage: ["Guadalajara centro", "Zapopan norte"],
+                active: true
+            }
+        ];
+
+        // Base de datos de órdenes
+        let ordersDB = [];
+        let nextOrderId = 1001;
+
+        // Estado de la aplicación
+        let chatMessages = [];
+        let shoppingCart = [];
+        let currentAdminTab = "products";
+
+        // Elementos del DOM
+        const adminBtn = document.getElementById('adminBtn');
+        const adminPanel = document.getElementById('adminPanel');
+        const bookServiceBtn = document.getElementById('bookServiceBtn');
+        const startChatBtn = document.getElementById('startChatBtn');
+        const adminTabs = document.querySelectorAll('.admin-tab');
+        const servicesGrid = document.getElementById('servicesGrid');
+        const productsGridFront = document.getElementById('productsGrid');
+        const filterTabs = document.querySelectorAll('.filter-tab');
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar datos iniciales
+            renderServices();
+            renderProductsFront('all');
+            renderAdminProducts();
+            renderAdminStaff();
+            renderAdminServices();
+            renderAdminOrders();
+            
+            // Configurar eventos
+            setupEventListeners();
+            
+            // Iniciar chat automáticamente
+            setTimeout(() => {
+                showChat();
+                addAIMessage("¡Hola! Soy CleanHome GDL AI, tu asistente para servicios de limpieza en Guadalajara. ¿Necesitas contratar un servicio profesional o comprar productos con entrega el mismo día?");
+            }, 1500);
+        });
+
+        // Configurar eventos
+        function setupEventListeners() {
+            // Botón de administración
+            adminBtn.addEventListener('click', toggleAdminPanel);
+            
+            // Botones de servicios
+            bookServiceBtn.addEventListener('click', showServiceBooking);
+            startChatBtn.addEventListener('click', showChat);
+            
+            // Pestañas de administración
+            adminTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    switchAdminTab(tabId);
+                });
+            });
+            
+            // Filtros de productos
+            filterTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    filterTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    renderProductsFront(category);
+                });
+            });
+        }
+
+        // ============================================
+        // FUNCIONES DE ADMINISTRACIÓN
+        // ============================================
+
+        function toggleAdminPanel() {
+            adminPanel.classList.toggle('active');
+            if (adminPanel.classList.contains('active')) {
+                adminBtn.innerHTML = '<i class="fas fa-times"></i> Cerrar Admin';
+                adminBtn.classList.add('btn-danger');
+            } else {
+                adminBtn.innerHTML = '<i class="fas fa-cog"></i> Administración';
+                adminBtn.classList.remove('btn-danger');
+            }
+        }
+
+        function switchAdminTab(tabId) {
+            currentAdminTab = tabId;
+            
+            // Actualizar pestañas activas
+            adminTabs.forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.getAttribute('data-tab') === tabId) {
+                    tab.classList.add('active');
+                }
+            });
+            
+            // Mostrar contenido correspondiente
+            document.querySelectorAll('.admin-tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`admin${tabId.charAt(0).toUpperCase() + tabId.slice(1)}`).classList.add('active');
+        }
+
+        // Gestión de Productos
+        function addProduct() {
+            const name = document.getElementById('productName').value;
+            const category = document.getElementById('productCategory').value;
+            const price = parseFloat(document.getElementById('productPrice').value);
+            const stock = parseInt(document.getElementById('productStock').value);
+            const description = document.getElementById('productDescription').value;
+            const feature1 = document.getElementById('productFeature1').value;
+            const feature2 = document.getElementById('productFeature2').value;
+            
+            if (!name || !price || !stock) {
+                alert('Por favor completa los campos obligatorios: Nombre, Precio y Stock');
+                return;
+            }
+            
+            const newProduct = {
+                id: productsDB.length > 0 ? Math.max(...productsDB.map(p => p.id)) + 1 : 101,
+                name: name,
+                category: category,
+                price: price,
+                stock: stock,
+                description: description,
+                features: [feature1, feature2].filter(f => f),
+                shipping: "Entrega en 24h en GDL"
+            };
+            
+            productsDB.push(newProduct);
+            renderAdminProducts();
+            renderProductsFront('all');
+            clearProductForm();
+            
+            alert(`Producto "${name}" agregado exitosamente!`);
+        }
+
+        function clearProductForm() {
+            document.getElementById('productName').value = '';
+            document.getElementById('productPrice').value = '';
+            document.getElementById('productStock').value = '';
+            document.getElementById('productDescription').value = '';
+            document.getElementById('productFeature1').value = '';
+            document.getElementById('productFeature2').value = '';
+        }
+
+        function deleteProduct(productId) {
+            if (confirm('¿Estás seguro de eliminar este producto?')) {
+                productsDB = productsDB.filter(p => p.id !== productId);
+                renderAdminProducts();
+                renderProductsFront('all');
+            }
+        }
+
+        function editProduct(productId) {
+            const product = productsDB.find(p => p.id === productId);
+            if (!product) return;
+            
+            // Llenar formulario con datos del producto
+            document.getElementById('productName').value = product.name;
+            document.getElementById('productCategory').value = product.category;
+            document.getElementById('productPrice').value = product.price;
+            document.getElementById('productStock').value = product.stock;
+            document.getElementById('productDescription').value = product.description;
+            document.getElementById('productFeature1').value = product.features[0] || '';
+            document.getElementById('productFeature2').value = product.features[1] || '';
+            
+            // Cambiar botón a "Actualizar"
+            const addBtn = document.querySelector('#adminProducts .btn-admin');
+            addBtn.innerHTML = '<i class="fas fa-save"></i> Actualizar Producto';
+            addBtn.onclick = function() { updateProduct(productId); };
+        }
+
+        function updateProduct(productId) {
+            const name = document.getElementById('productName').value;
+            const category = document.getElementById('productCategory').value;
+            const price = parseFloat(document.getElementById('productPrice').value);
+            const stock = parseInt(document.getElementById('productStock').value);
+            const description = document.getElementById('productDescription').value;
+            const feature1 = document.getElementById('productFeature1').value;
+            const feature2 = document.getElementById('productFeature2').value;
+            
+            const index = productsDB.findIndex(p => p.id === productId);
+            if (index !== -1) {
+                productsDB[index] = {
+                    ...productsDB[index],
+                    name,
+                    category,
+                    price,
+                    stock,
+                    description,
+                    features: [feature1, feature2].filter(f => f)
+                };
+                
+                renderAdminProducts();
+                renderProductsFront('all');
+                clearProductForm();
+                
+                // Restaurar botón original
+                const addBtn = document.querySelector('#adminProducts .btn-admin');
+                addBtn.innerHTML = '<i class="fas fa-plus"></i> Agregar Producto';
+                addBtn.onclick = function() { addProduct(); };
+                
+                alert('Producto actualizado exitosamente!');
+            }
+        }
+
+        function renderAdminProducts() {
+            const tbody = document.getElementById('productsTableBody');
+            tbody.innerHTML = '';
+            
+            productsDB.forEach(product => {
+                const priceMXN = product.price.toLocaleString('es-MX', {style: 'currency', currency: 'MXN'});
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${product.id}</td>
+                    <td>${product.name}</td>
+                    <td>${getCategoryName(product.category)}</td>
+                    <td>${priceMXN}</td>
+                    <td>${product.stock}</td>
+                    <td class="action-buttons">
+                        <button class="btn btn-warning btn-sm" onclick="editProduct(${product.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteProduct(${product.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Gestión de Personal
+        function addStaff() {
+            const name = document.getElementById('staffName').value;
+            const phone = document.getElementById('staffPhone').value;
+            const specialty = document.getElementById('staffSpecialty').value;
+            const zone = document.getElementById('staffZone').value;
+            const schedule = document.getElementById('staffSchedule').value;
+            const status = document.getElementById('staffStatus').value;
+            
+            if (!name || !phone) {
+                alert('Por favor completa los campos obligatorios: Nombre y Teléfono');
+                return;
+            }
+            
+            const newStaff = {
+                id: staffDB.length > 0 ? Math.max(...staffDB.map(s => s.id)) + 1 : 201,
+                name: name,
+                phone: phone,
+                specialty: specialty,
+                zone: zone,
+                schedule: schedule,
+                status: status,
+                rating: 4.5,
+                experience: "Nuevo"
+            };
+            
+            staffDB.push(newStaff);
+            renderAdminStaff();
+            clearStaffForm();
+            
+            alert(`Personal "${name}" agregado exitosamente!`);
+        }
+
+        function clearStaffForm() {
+            document.getElementById('staffName').value = '';
+            document.getElementById('staffPhone').value = '';
+        }
+
+        function deleteStaff(staffId) {
+            if (confirm('¿Estás seguro de eliminar este miembro del personal?')) {
+                staffDB = staffDB.filter(s => s.id !== staffId);
+                renderAdminStaff();
+            }
+        }
+
+        function updateStaffStatus(staffId, newStatus) {
+            const staff = staffDB.find(s => s.id === staffId);
+            if (staff) {
+                staff.status = newStatus;
+                renderAdminStaff();
+            }
+        }
+
+        function renderAdminStaff() {
+            const tbody = document.getElementById('staffTableBody');
+            tbody.innerHTML = '';
+            
+            staffDB.forEach(staff => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${staff.id}</td>
+                    <td>${staff.name}</td>
+                    <td>${getSpecialtyName(staff.specialty)}</td>
+                    <td>${getZoneName(staff.zone)}</td>
+                    <td>${getScheduleName(staff.schedule)}</td>
+                    <td>
+                        <select class="form-control" onchange="updateStaffStatus(${staff.id}, this.value)" style="width: 120px; padding: 5px;">
+                            <option value="active" ${staff.status === 'active' ? 'selected' : ''}>Activo</option>
+                            <option value="inactive" ${staff.status === 'inactive' ? 'selected' : ''}>Inactivo</option>
+                            <option value="vacation" ${staff.status === 'vacation' ? 'selected' : ''}>Vacaciones</option>
+                        </select>
+                    </td>
+                    <td class="action-buttons">
+                        <button class="btn btn-danger btn-sm" onclick="deleteStaff(${staff.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Gestión de Servicios (solo visualización)
+        function renderAdminServices() {
+            const tbody = document.getElementById('servicesTableBody');
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="8" style="text-align: center; padding: 40px;">
+                        <i class="fas fa-calendar-alt" style="font-size: 48px; color: #ddd; margin-bottom: 20px;"></i>
+                        <h4 style="color: #666;">Próximamente: Gestión de Servicios</h4>
+                        <p>Aquí podrás ver y administrar todos los servicios agendados</p>
+                    </td>
+                </tr>
+            `;
+        }
+
+        // Gestión de Órdenes
+        function renderAdminOrders() {
+            const tbody = document.getElementById('ordersTableBody');
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="7" style="text-align: center; padding: 40px;">
+                        <i class="fas fa-shopping-cart" style="font-size: 48px; color: #ddd; margin-bottom: 20px;"></i>
+                        <h4 style="color: #666;">No hay órdenes aún</h4>
+                        <p>Las órdenes de productos aparecerán aquí</p>
+                    </td>
+                </tr>
+            `;
+        }
+
+        // ============================================
+        // FUNCIONES PARA EL FRONTEND
+        // ============================================
+
+        function renderServices() {
+            servicesGrid.innerHTML = '';
+            
+            servicesDB.forEach(service => {
+                if (!service.active) return;
+                
+                const priceMXN = service.price.toLocaleString('es-MX', {style: 'currency', currency: 'MXN'});
+                const serviceCard = document.createElement('div');
+                serviceCard.className = 'service-card';
+                
+                let badge = '';
+                if (service.id === 1) {
+                    badge = '<div class="service-badge">MÁS POPULAR</div>';
+                }
+                
+                serviceCard.innerHTML = `
+                    ${badge}
+                    <div class="service-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>${service.name}</h3>
+                    <p>${service.description}</p>
+                    
+                    <div class="service-price">${priceMXN.replace('MX', '')} <span>MXN por sesión</span></div>
+                    
+                    <ul class="service-features">
+                        ${service.features.map(feature => `<li>${feature}</li>`).join('')}
+                    </ul>
+                    
+                    <div style="margin: 20px 0; padding: 10px; background-color: #f8f9f9; border-radius: 8px;">
+                        <small><i class="fas fa-map-marker-alt"></i> Disponible en: ${service.coverage.join(', ')}</small>
+                    </div>
+                    
+                    <button class="btn btn-service" onclick="bookService(${service.id})">
+                        <i class="fas fa-calendar-alt"></i> Contratar Servicio
+                    </button>
+                `;
+                
+                servicesGrid.appendChild(serviceCard);
+            });
+        }
+
+        function renderProductsFront(category) {
+            productsGridFront.innerHTML = '';
+            
+            let filteredProducts = category === 'all' 
+                ? productsDB 
+                : productsDB.filter(p => p.category === category);
+            
+            filteredProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = `product-card ${product.category}`;
+                
+                const iconClass = getProductIcon(product.category);
+                const categoryName = getCategoryName(product.category);
+                const priceMXN = product.price.toLocaleString('es-MX', {style: 'currency', currency: 'MXN'});
+                
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        <i class="${iconClass}"></i>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">${categoryName}</span>
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        
+                        <div class="product-features">
+                            ${product.features.slice(0, 2).map(feature => `
+                                <div class="product-feature">
+                                    <i class="fas fa-check"></i>
+                                    <span>${feature}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <div class="product-footer">
+                            <div class="product-price">${priceMXN.replace('MX', '')}</div>
+                            <div style="font-size: 0.9rem; color: #666;">
+                                <i class="fas fa-box"></i> ${product.stock} disponibles
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 15px;" onclick="showProductDetails(${product.id})">
+                            <i class="fas fa-robot"></i> Consultar con IA
+                        </button>
+                        <button class="btn btn-product" style="width: 100%; margin-top: 10px;" onclick="addToCart(${product.id})">
+                            <i class="fas fa-cart-plus"></i> Agregar al carrito (${priceMXN.replace('MX', '')})
+                        </button>
+                    </div>
+                `;
+                
+                productsGridFront.appendChild(productCard);
+            });
+        }
+
+        // ============================================
+        // FUNCIONES DEL CHAT DE IA
+        // ============================================
+
+        function showChat() {
+            // Crear chat si no existe
+            if (!document.getElementById('aiChat')) {
+                createChatInterface();
+            }
+            
+            const aiChat = document.getElementById('aiChat');
+            aiChat.style.display = 'block';
+            aiChat.scrollIntoView({ behavior: 'smooth' });
+            
+            // Enfocar input
+            setTimeout(() => {
+                const chatInput = document.getElementById('chatInput');
+                if (chatInput) chatInput.focus();
+            }, 300);
+        }
+
+        function createChatInterface() {
+            // Aquí iría el código para crear el chat
+            // Por simplicidad, usamos una versión simplificada
+            console.log('Chat interface creada');
+        }
+
+        function addAIMessage(text) {
+            console.log('AI:', text);
+            // Implementación simplificada del chat
+            alert(`IA: ${text}`);
+        }
+
+        // ============================================
+        // FUNCIONES AUXILIARES
+        // ============================================
+
+        function getCategoryName(category) {
+            const names = {
+                'cleaning': 'Limpieza General',
+                'kitchen': 'Cocina',
+                'bathroom': 'Baño',
+                'eco': 'Ecológico'
+            };
+            return names[category] || category;
+        }
+
+        function getProductIcon(category) {
+            const icons = {
+                'cleaning': 'fas fa-broom',
+                'kitchen': 'fas fa-utensils',
+                'bathroom': 'fas fa-bath',
+                'eco': 'fas fa-leaf'
+            };
+            return icons[category] || 'fas fa-spray-can';
+        }
+
+        function getSpecialtyName(specialty) {
+            const names = {
+                'general': 'Limpieza General',
+                'residential': 'Residencial',
+                'office': 'Oficinas',
+                'deep': 'Profunda'
+            };
+            return names[specialty] || specialty;
+        }
+
+        function getZoneName(zone) {
+            const names = {
+                'centro': 'Centro GDL',
+                'zapopan': 'Zapopan',
+                'tlaquepaque': 'Tlaquepaque',
+                'tonala': 'Tonalá',
+                'guadalajara': 'Guadalajara'
+            };
+            return names[zone] || zone;
+        }
+
+        function getScheduleName(schedule) {
+            const names = {
+                'morning': 'Mañana',
+                'afternoon': 'Tarde',
+                'full': 'Completo'
+            };
+            return names[schedule] || schedule;
+        }
+
+        function bookService(serviceId) {
+            const service = servicesDB.find(s => s.id === serviceId);
+            if (!service) return;
+            
+            const priceMXN = service.price.toLocaleString('es-MX', {style: 'currency', currency: 'MXN'});
+            
+            // Mostrar formulario de agendamiento
+            const zoneOptions = servicesDB[0].coverage.map(zone => 
+                `<option value="${zone}">${zone}</option>`
+            ).join('');
+            
+            const staffOptions = staffDB
+                .filter(s => s.status === 'active')
+                .map(staff => 
+                    `<option value="${staff.id}">${staff.name} (${getSpecialtyName(staff.specialty)})</option>`
+                ).join('');
+            
+            const bookingForm = `
+                <div style="padding: 20px;">
+                    <h3>Agendar: ${service.name}</h3>
+                    <p><strong>Precio:</strong> ${priceMXN}</p>
+                    <p><strong>Duración:</strong> ${service.duration}</p>
+                    
+                    <div class="form-group">
+                        <label>Fecha del servicio:</label>
+                        <input type="date" id="serviceDate" class="form-control" min="${new Date().toISOString().split('T')[0]}">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Zona en Guadalajara:</label>
+                        <select id="serviceZone" class="form-control">
+                            ${zoneOptions}
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Personal preferido (opcional):</label>
+                        <select id="serviceStaff" class="form-control">
+                            <option value="">Asignar automáticamente</option>
+                            ${staffOptions}
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Horario preferido:</label>
+                        <select id="serviceTime" class="form-control">
+                            <option value="morning">Mañana (8:00 - 12:00)</option>
+                            <option value="afternoon">Tarde (12:00 - 16:00)</option>
+                            <option value="evening">Tarde-noche (16:00 - 20:00)</option>
+                        </select>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <button class="btn btn-service" onclick="confirmBooking(${serviceId})">
+                            <i class="fas fa-calendar-check"></i> Confirmar Agendamiento
+                        </button>
+                        <button class="btn btn-secondary" onclick="cancelBooking()">
+                            <i class="fas fa-times"></i> Cancelar
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            // Mostrar en el panel de administración o en un modal
+            document.querySelector('#adminServices .admin-content').innerHTML = bookingForm;
+            switchAdminTab('services');
+            toggleAdminPanel();
+        }
+
+        function confirmBooking(serviceId) {
+            const service = servicesDB.find(s => s.id === serviceId);
+            const date = document.getElementById('serviceDate').value;
+            const zone = document.getElementById('serviceZone').value;
+            const staffId = document.getElementById('serviceStaff').value;
+            const time = document.getElementById('serviceTime').value;
+            
+            if (!date) {
+                alert('Por favor selecciona una fecha');
+                return;
+            }
+            
+            const selectedStaff = staffId ? staffDB.find(s => s.id === parseInt(staffId)) : null;
+            const staffName = selectedStaff ? selectedStaff.name : 'Por asignar';
+            
+            alert(`¡Servicio agendado exitosamente!\n\nServicio: ${service.name}\nFecha: ${date}\nZona: ${zone}\nPersonal: ${staffName}\nHorario: ${document.getElementById('serviceTime').options[document.getElementById('serviceTime').selectedIndex].text}\n\nNos contactaremos para confirmar.`);
+            
+            // Regresar a la vista de servicios
+            renderAdminServices();
+        }
+
+        function cancelBooking() {
+            renderAdminServices();
+        }
+
+        function showServiceBooking() {
+            showChat();
+            addAIMessage("Perfecto, quieres agendar un servicio de limpieza en Guadalajara. Te recomiendo:\n\n1. **Limpieza Residencial Básica** ($1,299 MXN) - Para hogares\n2. **Limpieza de Oficinas** ($2,499 MXN) - Para negocios\n\n¿Cuál te interesa o prefieres que te muestre más detalles?");
+        }
+
+        function showProductCatalog() {
+            showChat();
+            addAIMessage("**Catálogo de productos disponibles en Guadalajara:**\n\nTenemos productos de:\n\n• **Limpieza general** (desde $75.25 MXN)\n• **Especializados para cocina** (desde $129.99 MXN)\n• **Productos ecológicos** (próximamente)\n\nEntrega el mismo día en GDL. ¿Qué tipo de producto necesitas?");
+        }
+
+        function showProductDetails(productId) {
+            const product = productsDB.find(p => p.id === productId);
+            if (!product) return;
+            
+            const priceMXN = product.price.toLocaleString('es-MX', {style: 'currency', currency: 'MXN'});
+            showChat();
+            addAIMessage(`**${product.name}** - ${priceMXN}\n\n${product.description}\n\n**Características:**\n${product.features.map(f => `• ${f}`).join('\n')}\n\n**Disponibilidad:** ${product.stock} unidades\n**Entrega:** ${product.shipping}\n\n¿Te gustaría agregarlo al carrito?`);
+        }
+
+        function addToCart(productId) {
+            const product = productsDB.find(p => p.id === productId);
+            if (!product) return;
+            
+            if (product.stock <= 0) {
+                alert('Lo siento, este producto está agotado');
+                return;
+            }
+            
+            // Reducir stock
+            product.stock--;
+            
+            // Agregar al carrito
+            shoppingCart.push({
+                ...product,
+                cartId: Date.now()
+            });
+            
+            // Actualizar vista de productos
+            renderProductsFront('all');
+            renderAdminProducts();
+            
+            const priceMXN = product.price.toLocaleString('es-MX', {style: 'currency', currency: 'MXN'});
+            showChat();
+            addAIMessage(`✅ **${product.name}** agregado al carrito por ${priceMXN}\n\nCarrito: ${shoppingCart.length} producto(s)\nTotal: ${calculateCartTotal().toLocaleString('es-MX', {style: 'currency', currency: 'MXN'})}\n\n¿Quieres seguir comprando o proceder al pago?`);
+        }
+
+        function calculateCartTotal() {
+            return shoppingCart.reduce((total, item) => total + item.price, 0);
+        }
+
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
